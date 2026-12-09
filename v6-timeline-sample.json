@@ -1,0 +1,145 @@
+{
+  "kind": "plannotator-guided-review",
+  "version": 6,
+  "exportedAt": "2026-08-15T20:00:00.000Z",
+  "guide": {
+    "title": "PR: auth token refresh",
+    "intent": "Harden the refresh path and bump the package version.",
+    "overview": {
+      "text": "Round 3. Since your last review the guard moved ahead of the cache read ([chapter 1](chapter:1)); the version bump is unchanged.",
+      "timeline": [
+        {
+          "at": "2026-12-08T16:42:00+01:00",
+          "kind": "commit",
+          "title": "fix: guard before the cache read",
+          "author": "ana",
+          "sha": "e43d8dd0123456789abcdef0123456789abcdef0",
+          "url": "https://github.com/acme/demo/commit/e43d8dd0123456789abcdef0123456789abcdef0",
+          "detail": "Moves [the guard](code:src/auth.ts#L2) up one line.",
+          "highlight": true
+        },
+        {
+          "at": "2026-12-08T11:05:00+01:00",
+          "kind": "commit",
+          "title": "test: a missing token is refused",
+          "author": "ana",
+          "sha": "7a91c04",
+          "highlight": true
+        },
+        {
+          "at": "2026-12-08T09:30:00+01:00",
+          "kind": "commit",
+          "title": "refactor: name the refresh guard",
+          "author": "ana",
+          "sha": "1b2c3d4",
+          "highlight": true
+        },
+        {
+          "at": "2026-12-07T17:40:00+01:00",
+          "kind": "review",
+          "title": "bo",
+          "sha": "bea3cd6",
+          "url": "https://github.com/acme/demo/pull/42#pullrequestreview-9",
+          "verdict": "changes_requested",
+          "detail": "The guard runs after the cache read, so a missing token is cached once."
+        },
+        {
+          "at": "2026-12-07T15:12:00+01:00",
+          "kind": "commit",
+          "title": "chore: bump to 1.0.1",
+          "author": "ana",
+          "sha": "bea3cd6"
+        },
+        {
+          "at": "2026-12-06T10:20:00+01:00",
+          "kind": "review",
+          "title": "cy",
+          "sha": "5e6f7a8",
+          "verdict": "commented",
+          "detail": "Is `refresh` ever called without a token?"
+        },
+        {
+          "at": "2026-12-05T18:01:00+01:00",
+          "kind": "commit",
+          "title": "feat: reject a missing token in refresh",
+          "author": "ana",
+          "sha": "5e6f7a8"
+        },
+        {
+          "at": "2026-12-05T14:44:00+01:00",
+          "kind": "commit",
+          "title": "test: cover the refresh path",
+          "author": "ana",
+          "sha": "9a8b7c6"
+        },
+        {
+          "at": "2026-12-04T12:00:00+01:00",
+          "kind": "review",
+          "title": "bo",
+          "sha": "0f1e2d3",
+          "verdict": "approved"
+        },
+        {
+          "at": "2026-12-04T09:15:00+01:00",
+          "kind": "commit",
+          "title": "feat: refresh the token",
+          "author": "ana",
+          "sha": "0f1e2d3"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "title": "Guard the refresh entry point",
+        "overview": "The refresh function now rejects a missing token instead of echoing it back.",
+        "diffs": [
+          {
+            "file": "src/auth.ts",
+            "summary": "Adds the guard and a trailing marker."
+          }
+        ]
+      },
+      {
+        "title": "Housekeeping",
+        "overview": "Version bump only.",
+        "diffs": [
+          {
+            "file": "package.json",
+            "summary": "1.0.1"
+          }
+        ]
+      }
+    ],
+    "unplacedFiles": [],
+    "reviewed": [
+      true,
+      false
+    ]
+  },
+  "review": {
+    "rawPatch": "diff --git a/src/auth.ts b/src/auth.ts\nindex 1111111..2222222 100644\n--- a/src/auth.ts\n+++ b/src/auth.ts\n@@ -1,4 +1,6 @@\n export function refresh(token: string) {\n-  return token;\n+  if (!token) throw new Error(\"missing token\");\n+  const html = '</script><!--';\n+  return token + \"!\";\n }\ndiff --git a/package.json b/package.json\nindex 3333333..4444444 100644\n--- a/package.json\n+++ b/package.json\n@@ -1,3 +1,4 @@\n {\n-  \"name\": \"demo\"\n+  \"name\": \"demo\",\n+  \"version\": \"1.0.1\"\n }\n",
+    "gitRef": "origin/main..HEAD",
+    "diffType": "since-base",
+    "base": "origin/main"
+  },
+  "source": {
+    "kind": "pr",
+    "repo": "acme/demo",
+    "branch": "feat/refresh",
+    "headSha": "0123456789abcdef0123456789abcdef01234567",
+    "pr": {
+      "url": "https://github.com/acme/demo/pull/42",
+      "number": 42,
+      "title": "Auth token refresh",
+      "platform": "github"
+    }
+  },
+  "generator": {
+    "engine": "codex",
+    "model": "gpt-5.5",
+    "customInstructions": "Focus on security implications."
+  },
+  "theme": {
+    "palette": "plannotator"
+  }
+}
